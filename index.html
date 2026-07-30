@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#08111b">
+    <meta
+      name="description"
+      content="Scripture and songs for a night of testimony, worship, surrender, and praise."
+    >
+    <title>Worship Lyrics</title>
+
+    <!--
+      GITHUB PAGES:
+      Upload this file as index.html. It has no external files or dependencies.
+
+      PUBLISHING:
+      Before making the page public, add your church's CCLI license number and
+      each song's required writer/copyright attribution in the footer.
+    -->
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --midnight: #08111b;
+        --slate: #102131;
+        --earth: #211c18;
+        --ivory: #f6f1e7;
+        --muted: #bcc7cf;
+        --gold: #e6be72;
+        --teal: #75c8be;
+        --violet: #786a9c;
+        --panel: rgba(255, 255, 255, 0.055);
+        --border: rgba(255, 255, 255, 0.12);
+        --page-pad: clamp(1.25rem, 5vw, 3.5rem);
+        --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5.25rem;
+      }
+
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        background: var(--midnight);
+        color: var(--ivory);
+        font-family: var(--sans);
+        line-height: 1.6;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body::before {
+        position: fixed;
+        z-index: -2;
+        inset: 0;
+        background:
+          radial-gradient(circle at 18% 8%, rgba(117, 200, 190, 0.18), transparent 32%),
+          radial-gradient(circle at 82% 22%, rgba(120, 106, 156, 0.2), transparent 35%),
+          radial-gradient(ellipse at 50% 68%, rgba(230, 190, 114, 0.09), transparent 34%),
+          linear-gradient(180deg, #08111b 0%, #102131 48%, #18231f 76%, #211c18 100%);
+        content: "";
+      }
+
+      body::after {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        opacity: 0.16;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+        background-size: 4.5rem 4.5rem;
+        mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 76%, transparent);
+        content: "";
+        pointer-events: none;
+      }
+
+      ::selection {
+        background: var(--gold);
+        color: var(--midnight);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 100;
+        top: 0.75rem;
+        left: 0.75rem;
+        padding: 0.75rem 1rem;
+        transform: translateY(-180%);
+        border-radius: 999px;
+        background: var(--ivory);
+        color: var(--midnight);
+        font-weight: 800;
+        transition: transform 160ms ease;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .lyric-label {
+        margin: 0;
+        color: var(--gold);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .song-nav {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: rgba(8, 17, 27, 0.94);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+      }
+
+      .song-nav-scroll {
+        display: flex;
+        width: min(100%, 76rem);
+        margin-inline: auto;
+        padding:
+          max(0.7rem, env(safe-area-inset-top))
+          max(1rem, env(safe-area-inset-right))
+          0.7rem
+          max(1rem, env(safe-area-inset-left));
+        gap: 0.55rem;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: none;
+      }
+
+      .song-nav-scroll::-webkit-scrollbar {
+        display: none;
+      }
+
+      .song-nav a {
+        display: inline-flex;
+        min-height: 2.75rem;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        padding: 0.65rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 720;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          background-color 150ms ease,
+          border-color 150ms ease,
+          color 150ms ease;
+      }
+
+      .song-nav a:hover {
+        border-color: rgba(230, 190, 114, 0.55);
+        color: var(--ivory);
+      }
+
+      .song-nav a[aria-current="location"] {
+        border-color: var(--gold);
+        background: var(--gold);
+        color: var(--midnight);
+      }
+
+      .song-nav .doc-link {
+        border-color: rgba(117, 200, 190, 0.65);
+        background: rgba(117, 200, 190, 0.1);
+        color: var(--ivory);
+      }
+
+      .song-nav .doc-link:hover {
+        border-color: var(--teal);
+        background: rgba(117, 200, 190, 0.16);
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+      }
+
+      main {
+        isolation: isolate;
+      }
+
+      .scriptures {
+        scroll-margin-top: 5.25rem;
+        padding: clamp(2.75rem, 8vw, 5.5rem) var(--page-pad);
+        border-bottom: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(8, 17, 27, 0.2), rgba(8, 17, 27, 0.58));
+      }
+
+      .section-inner {
+        width: min(70rem, 100%);
+        margin-inline: auto;
+      }
+
+      .scripture-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .scripture-card {
+        padding: clamp(1.35rem, 3vw, 2rem);
+        border: 1px solid var(--border);
+        border-radius: 1.35rem;
+        background: var(--panel);
+      }
+
+      .scripture-card:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .scripture-reference {
+        margin: 0 0 0.7rem;
+        color: var(--teal);
+        font-size: 0.8rem;
+        font-weight: 850;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .scripture-card blockquote {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(1.15rem, 2.3vw, 1.45rem);
+        line-height: 1.55;
+      }
+
+      .song {
+        scroll-margin-top: 5.25rem;
+        padding: clamp(3.25rem, 9vw, 6rem) var(--page-pad);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .song:nth-of-type(odd) {
+        background: rgba(255, 255, 255, 0.014);
+      }
+
+      .song-inner {
+        width: min(47.5rem, 100%);
+        margin-inline: auto;
+      }
+
+      .song-title {
+        margin: 0.3rem 0 clamp(2.25rem, 5vw, 3.4rem);
+        font-family: var(--serif);
+        font-size: clamp(2.2rem, 5vw, 3.7rem);
+        font-weight: 500;
+        letter-spacing: -0.035em;
+        line-height: 1.04;
+        text-wrap: balance;
+      }
+
+      .lyric-block + .lyric-block {
+        margin-top: 2rem;
+      }
+
+      .lyric-block p {
+        margin: 0.55rem 0 0;
+        color: var(--ivory);
+        font-size: clamp(1.125rem, 2.2vw, 1.32rem);
+        font-weight: 460;
+        line-height: 1.78;
+      }
+
+      @media (max-width: 43.75rem) {
+        html {
+          scroll-padding-top: calc(5.25rem + env(safe-area-inset-top));
+        }
+
+        .scripture-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .scripture-card:last-child {
+          grid-column: auto;
+        }
+
+        .scriptures,
+        .song {
+          scroll-margin-top: calc(5.25rem + env(safe-area-inset-top));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media print {
+        :root {
+          color-scheme: light;
+        }
+
+        body {
+          background: #fff;
+          color: #111;
+        }
+
+        body::before,
+        body::after,
+        .skip-link,
+        .song-nav {
+          display: none;
+        }
+
+        .lyric-label {
+          color: #6d4b00;
+        }
+
+        .scriptures,
+        .song {
+          padding-block: 2rem;
+          border-color: #bbb;
+          background: none !important;
+        }
+
+        .scripture-card {
+          break-inside: avoid;
+          border-color: #bbb;
+          background: none;
+        }
+
+        .song {
+          break-before: page;
+        }
+
+        .lyric-block {
+          break-inside: avoid;
+        }
+
+        .lyric-block p {
+          color: #111;
+        }
+      }
+    </style>
+  </head>
+
+  <body id="top">
+    <a class="skip-link" href="#scriptures">Skip to content</a>
+
+    <nav class="song-nav" aria-label="Open the Google Doc or jump to Scripture or a song">
+      <div class="song-nav-scroll">
+        <!--
+          GOOGLE DOC LINK:
+          Replace the URL in href below with the Share link from your Google Doc.
+        -->
+        <a
+          class="doc-link"
+          href="https://docs.google.com/document/d/REPLACE_WITH_YOUR_DOC_ID/edit?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open the worship Google Doc in a new tab"
+        >Google Doc ↗</a>
+        <a href="#scriptures" data-jump="scriptures">Scripture</a>
+        <a href="#we-have-come" data-jump="we-have-come">We Have Come</a>
+        <a href="#set-a-fire" data-jump="set-a-fire">Set a Fire</a>
+        <a href="#o-come-let-us-adore-him" data-jump="o-come-let-us-adore-him">O Come, Let Us Adore Him</a>
+        <a href="#holy-spirit" data-jump="holy-spirit">Holy Spirit</a>
+        <a href="#graves-into-gardens" data-jump="graves-into-gardens">Graves Into Gardens</a>
+        <a href="#how-good-the-lord-is" data-jump="how-good-the-lord-is">How Good the Lord Is</a>
+        <a href="#ever-be" data-jump="ever-be">Ever Be</a>
+        <a href="#in-tenderness" data-jump="in-tenderness">In Tenderness</a>
+        <a href="#all-is-for-your-glory" data-jump="all-is-for-your-glory">All Is for Your Glory</a>
+        <a href="#hungry" data-jump="hungry">Hungry</a>
+        <a href="#make-room" data-jump="make-room">Make Room</a>
+        <a href="#for-the-sake-of-the-world" data-jump="for-the-sake-of-the-world">For the Sake of the World</a>
+        <a href="#o-praise-the-name" data-jump="o-praise-the-name">O Praise the Name</a>
+        <a href="#gratitude" data-jump="gratitude">Gratitude</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="scriptures" id="scriptures" aria-labelledby="scripture-heading">
+        <div class="section-inner">
+          <h1 id="scripture-heading" hidden>Scripture</h1>
+
+          <!--
+            EDITING SCRIPTURE:
+            Change the reference inside each "scripture-reference" paragraph.
+            Change the Scripture words inside the blockquote directly beneath it.
+            Copy or remove an entire "scripture-card" article to change the number shown.
+          -->
+          <div class="scripture-grid">
+            <article class="scripture-card">
+              <p class="scripture-reference">Psalm 40:1–3, 9–10</p>
+              <blockquote>
+                “He brought me up also out of an horrible pit… and he hath put a new song
+                in my mouth, even praise unto our God.”
+              </blockquote>
+            </article>
+
+            <article class="scripture-card">
+              <p class="scripture-reference">Psalm 66:16</p>
+              <blockquote>
+                “Come and hear, all ye that fear God, and I will declare what he hath
+                done for my soul.”
+              </blockquote>
+            </article>
+
+            <article class="scripture-card">
+              <p class="scripture-reference">Isaiah 61:1–3</p>
+              <blockquote>
+                “Beauty for ashes, the oil of joy for mourning, the garment of praise
+                for the spirit of heaviness.”
+              </blockquote>
+            </article>
+
+            <article class="scripture-card">
+              <p class="scripture-reference">Revelation 5:9–13</p>
+              <blockquote>
+                “Worthy is the Lamb that was slain… to receive… honour, and glory,
+                and blessing.”
+              </blockquote>
+            </article>
+
+            <article class="scripture-card">
+              <p class="scripture-reference">Isaiah 6:1–8</p>
+              <blockquote>
+                “Whom shall I send, and who will go for us? Then said I, Here am I;
+                send me.”
+              </blockquote>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="song" id="we-have-come" aria-labelledby="we-have-come-title">
+        <div class="song-inner">
+          <h2 class="song-title" id="we-have-come-title">We Have Come</h2>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse</h3>
+            <p>
+              We have come to give You glory<br>
+              We have come to give You praise
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              You’re welcome in this place<br>
+              You’re welcome in this place<br>
+              You’re welcome in this place
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Post-Chorus</h3>
+            <p>
+              Have Your way, Have Your way, Have Your way<br>
+              Have Your way, Have Your way, Have Your way
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Outro</h3>
+            <p>
+              Bless the Lord oh my soul<br>
+              And let all that’s within me shout out<br>
+              Shout out
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="song" id="set-a-fire" aria-labelledby="set-a-fire-title">
+        <div class="song-inner">
+          <h2 class="song-title" id="set-a-fire-title">Set a Fire</h2>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse</h3>
+            <p>
+              No place I would rather be<br>
+              No place I would rather be<br>
+              No place I would rather be<br>
+              Than here in Your love, here in Your love
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              Set a fire down in my soul<br>
+              That I can’t contain and I can’t control<br>
+              I want more of You, God<br>
+              I want more of You, God
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="song"
+        id="o-come-let-us-adore-him"
+        aria-labelledby="o-come-let-us-adore-him-title"
+      >
+        <div class="song-inner">
+          <h2 class="song-title" id="o-come-let-us-adore-him-title">
+            O Come, Let Us Adore Him
+          </h2>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Refrain 1</h3>
+            <p>
+              O come let us adore Him,<br>
+              O come let us adore Him,<br>
+              O come let us adore Him,<br>
+              Christ the Lord.
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Refrain 2</h3>
+            <p>
+              For You alone are worthy,<br>
+              For You alone are worthy,<br>
+              For You alone are worthy,<br>
+              Christ the Lord.
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Refrain 3</h3>
+            <p>
+              We’ll give You all the glory,<br>
+              We’ll give You all the glory,<br>
+              We’ll give You all the glory,<br>
+              Christ the Lord.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="song" id="holy-spirit" aria-labelledby="holy-spirit-title">
+        <div class="song-inner">
+          <h2 class="song-title" id="holy-spirit-title">Holy Spirit</h2>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              Holy Spirit You are welcome here<br>
+              Come flood this place and fill the atmosphere<br>
+              Your glory God is what our hearts long for<br>
+              To be overcome by Your presence Lord
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Bridge</h3>
+            <p>
+              Let us become more aware of Your presence<br>
+              Let us experience the glory of Your goodness
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="song"
+        id="graves-into-gardens"
+        aria-labelledby="graves-into-gardens-title"
+      >
+        <div class="song-inner">
+          <h2 class="song-title" id="graves-into-gardens-title">Graves Into Gardens</h2>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              Oh, there’s nothing better than You<br>
+              There’s nothing better than You<br>
+              Lord, there’s nothing<br>
+              Nothing is better than You
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Bridge</h3>
+            <p>
+              You turn mourning to dancing<br>
+              You give beauty for ashes<br>
+              You turn shame into glory<br>
+              You’re the only one who can<br>
+              You turn mourning to dancing<br>
+              You give beauty for ashes<br>
+              You turn shame into glory<br>
+              You’re the only one who can<br>
+              You turn graves into gardens<br>
+              You turn bones into armies<br>
+              You turn seas into highways<br>
+              You’re the only one who can<br>
+              You’re the only one who can
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="song"
+        id="how-good-the-lord-is"
+        aria-labelledby="how-good-the-lord-is-title"
+      >
+        <div class="song-inner">
+          <h2 class="song-title" id="how-good-the-lord-is-title">How Good the Lord Is</h2>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Bridge</h3>
+            <p>
+              I cannot help but give You praise<br>
+              When I remember who You are<br>
+              I cannot help but give You thanks, yeah<br>
+              When I remember what You’ve done
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              I can’t believe how good the Lord is<br>
+              I can’t believe how good the Lord is<br>
+              I can’t believe how good the Lord is<br>
+              He’s been good to me, He’s been good to me
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse 1</h3>
+            <p>
+              When I look back at my life<br>
+              And I see all that You’ve done<br>
+              Countless testimonies of Your love<br>
+              But the greatest one of all<br>
+              Is when You rescued me from sin<br>
+              Led me right into a brand new life
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              I can’t believe how good the Lord is<br>
+              I can’t believe how good the Lord is<br>
+              I can’t believe how good the Lord is<br>
+              He’s been good to me, He’s been good to me
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse 2</h3>
+            <p>
+              You’ve been with me through it all<br>
+              Through the fire and the storm<br>
+              Never once have You forsaken me<br>
+              You are the rock on which I stand<br>
+              When all else is sinking sand<br>
+              Oh my God, I cannot help but sing
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              I can’t believe how good the Lord is<br>
+              I can’t believe how good the Lord is<br>
+              I can’t believe how good the Lord is<br>
+              He’s been good to me, He’s been good to me
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Bridge</h3>
+            <p>
+              I cannot help but give You praise<br>
+              When I remember who You are<br>
+              I cannot help but give You thanks, yeah<br>
+              When I remember what You’ve done
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="song" id="ever-be" aria-labelledby="ever-be-title">
+        <div class="song-inner">
+          <h2 class="song-title" id="ever-be-title">Ever Be</h2>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Bridge</h3>
+            <p>
+              You will be praised<br>
+              You will be praised<br>
+              With angels and saints do we sing<br>
+              Worthy are You Lord
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              Your praise will ever be on my lips,<br>
+              Ever be on my lips
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="song" id="in-tenderness" aria-labelledby="in-tenderness-title">
+        <div class="song-inner">
+          <h2 class="song-title" id="in-tenderness-title">In Tenderness</h2>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse 1</h3>
+            <p>
+              In tenderness he sought me<br>
+              Weary and sick with sin<br>
+              And on His shoulders brought me<br>
+              Back to His fold again<br>
+              While angels in His presence sang<br>
+              Until the courts of heaven rang
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              Oh, the love that sought me!<br>
+              Oh, the blood that bought me!<br>
+              Oh, the grace that brought me to the fold of God<br>
+              Grace that brought me to the fold of God
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse 2</h3>
+            <p>
+              He died for me while I was sinning<br>
+              Needy and poor and blind<br>
+              He whispered to assure me<br>
+              “I’ve found thee; thou art Mine”<br>
+              I never heard a sweeter voice<br>
+              It made my aching heart rejoice
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              Oh, the love that sought me!<br>
+              Oh, the blood that bought me!<br>
+              Oh, the grace that brought me to the fold of God<br>
+              Grace that brought me to the fold of God
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse 3</h3>
+            <p>
+              Upon His grace I’ll daily ponder<br>
+              And sing anew His praise<br>
+              With all adoring wonder<br>
+              His blessings I retrace<br>
+              It seems as if eternal days<br>
+              Are far too short to sing His praise
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              Oh, the love that sought me!<br>
+              Oh, the blood that bought me!<br>
+              Oh, the grace that brought me to the fold of God<br>
+              Grace that brought me to the fold of God
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="song"
+        id="all-is-for-your-glory"
+        aria-labelledby="all-is-for-your-glory-title"
+      >
+        <div class="song-inner">
+          <h2 class="song-title" id="all-is-for-your-glory-title">All Is for Your Glory</h2>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Post-Chorus</h3>
+            <p>
+              So put me anywhere, just put Your glory in me<br>
+              And I’ll serve anywhere, just let me see Your beauty<br>
+              Just put me anywhere, just put Your glory in me<br>
+              And I’ll serve anywhere, just let me see Your beauty
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              All is for Your glory<br>
+              And all is for Your name<br>
+              And all is for Your glory<br>
+              That in all things You may have first place<br>
+              That in all things You may have preeminence<br>
+              That all is for Your glory<br>
+              And all is for Your name<br>
+              And all is for Your glory<br>
+              That in all things You may have first place<br>
+              That in all things You may have preeminence
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Bridge</h3>
+            <p>
+              So catch me up in Your story<br>
+              All my life, for Your glory<br>
+              Catch me up in Your story<br>
+              All my life, for Your glory<br>
+              Catch me up in Your story<br>
+              All my life, for Your glory<br>
+              Catch me up in Your story<br>
+              All my life!…<br>
+              My God, my joy, my delight<br>
+              My God, my joy, my delight<br>
+              My God, my joy, my delight<br>
+              My God, my joy, my delight
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Pre-Chorus</h3>
+            <p>
+              For You alone will be exalted in that day<br>
+              And worthless goals will be exposed as idols that we’ve made<br>
+              For You alone will be exalted in that day<br>
+              And You’ll be seen as rightful King and from our hearts, we’ll say!…
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              All is for Your glory<br>
+              And all is for Your name<br>
+              And all is for Your glory<br>
+              That in all things You may have first place<br>
+              That in all things You may have preeminence<br>
+              That all is for Your glory<br>
+              And all is for Your name<br>
+              And all is for Your glory<br>
+              That in all things You may have first place<br>
+              That in all things You may have preeminence
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="song" id="hungry" aria-labelledby="hungry-title">
+        <div class="song-inner">
+          <h2 class="song-title" id="hungry-title">Hungry (Falling on My Knees)</h2>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Pre-Chorus</h3>
+            <p>
+              So I wait for You<br>
+              So I wait for You
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              I’m falling on my knees<br>
+              Offering all my needs<br>
+              Jesus, You’re all<br>
+              This heart is living for
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="song" id="make-room" aria-labelledby="make-room-title">
+        <div class="song-inner">
+          <h2 class="song-title" id="make-room-title">Make Room</h2>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              I will make room for You<br>
+              To do whatever You want to<br>
+              To do whatever You want to
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse</h3>
+            <p>
+              Here is where I lay it down<br>
+              Every burden, every crown<br>
+              This is my surrender<br>
+              This is my surrender
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              I will make room for You<br>
+              To do whatever You want to<br>
+              To do whatever You want to
+            </p>
+          </div>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Bridge</h3>
+            <p>
+              Shake up the ground of all my tradition<br>
+              Break down the walls of all my religion<br>
+              Your way is better, Your way is better
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="song"
+        id="for-the-sake-of-the-world"
+        aria-labelledby="for-the-sake-of-the-world-title"
+      >
+        <div class="song-inner">
+          <h2 class="song-title" id="for-the-sake-of-the-world-title">
+            For the Sake of the World
+          </h2>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Bridge</h3>
+            <p>
+              For every knee to bow down<br>
+              For every heart to believe<br>
+              For every voice to cry out<br>
+              Burn like a fire in me<br>
+              For every tongue to confess<br>
+              You alone are the King<br>
+              You are the hope of the Earth<br>
+              Burn like a fire<br>
+              In me
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              For the sake of the world burn like a fire in me<br>
+              Light a flame in my soul for every eye to see<br>
+              For the sake of the world burn like a fire in me
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="song"
+        id="o-praise-the-name"
+        aria-labelledby="o-praise-the-name-title"
+      >
+        <div class="song-inner">
+          <h2 class="song-title" id="o-praise-the-name-title">
+            O Praise the Name (Anástasis)
+          </h2>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              O praise the Name of the Lord our God<br>
+              O praise His Name forevermore<br>
+              For endless days we will sing Your praise<br>
+              Oh Lord oh Lord our God
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse 1</h3>
+            <p>
+              I cast my mind to Calvary<br>
+              Where Jesus bled and died for me<br>
+              I see His wounds, His hands, His feet<br>
+              My Saviour on that cursed tree<br>
+              His body bound and drenched in tears<br>
+              They laid Him down in Joseph’s tomb<br>
+              The entrance sealed by heavy stone<br>
+              Messiah still and all alone
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              O praise the Name of the Lord our God<br>
+              O praise His Name forevermore<br>
+              For endless days we will sing Your praise<br>
+              Oh Lord oh Lord our God
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse 2</h3>
+            <p>
+              Then on the third at break of dawn<br>
+              The Son of heaven rose again<br>
+              O trampled death where is your sting<br>
+              The angels roar for Christ the King<br><br>
+              O trampled death where is your sting<br>
+              The angels roar for Christ the King
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              O praise the Name of the Lord our God<br>
+              O praise His Name forevermore<br>
+              For endless days we will sing Your praise<br>
+              Oh Lord oh Lord our God
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Verse 3</h3>
+            <p>
+              He shall return in robes of white<br>
+              The blazing sun shall pierce the night<br>
+              And I will rise among the saints<br>
+              My gaze transfixed on Jesus’ face
+            </p>
+          </div>
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              O praise the Name of the Lord our God<br>
+              O praise His Name forevermore<br>
+              For endless days we will sing Your praise<br>
+              Oh Lord oh Lord our God
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="song" id="gratitude" aria-labelledby="gratitude-title">
+        <div class="song-inner">
+          <h2 class="song-title" id="gratitude-title">Gratitude</h2>
+
+          <div class="lyric-block">
+            <h3 class="lyric-label">Chorus</h3>
+            <p>
+              So I throw up my hands and praise You again and again<br>
+              ’Cause all that I have is a hallelujah, hallelujah<br>
+              And I know it’s not much, but I’ve nothin’ else fit for a King<br>
+              Except for a heart singin’, Hallelujah, hallelujah
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const links = Array.from(document.querySelectorAll("[data-jump]"));
+        const sections = links
+          .map((link) => document.getElementById(link.dataset.jump))
+          .filter(Boolean);
+
+        function markCurrent(id) {
+          links.forEach((link) => {
+            const isCurrent = link.dataset.jump === id;
+            if (isCurrent) {
+              link.setAttribute("aria-current", "location");
+              const rail = link.parentElement;
+              const left =
+                link.offsetLeft - rail.clientWidth / 2 + link.clientWidth / 2;
+              rail.scrollTo({
+                left: Math.max(0, left),
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "auto"
+                  : "smooth"
+              });
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        }
+
+        links.forEach((link) => {
+          link.addEventListener("click", () => markCurrent(link.dataset.jump));
+        });
+
+        if ("IntersectionObserver" in window) {
+          const visible = new Map();
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  visible.set(entry.target.id, entry.boundingClientRect.top);
+                } else {
+                  visible.delete(entry.target.id);
+                }
+              });
+
+              const atPageBottom =
+                window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 4;
+
+              if (atPageBottom && sections.length) {
+                markCurrent(sections[sections.length - 1].id);
+                return;
+              }
+
+              const current = Array.from(visible.entries()).sort(
+                (a, b) => Math.abs(a[1]) - Math.abs(b[1])
+              )[0];
+
+              if (current) markCurrent(current[0]);
+            },
+            {
+              rootMargin: "-18% 0px -65% 0px",
+              threshold: [0, 0.1]
+            }
+          );
+
+          sections.forEach((section) => observer.observe(section));
+        }
+      })();
+    </script>
+  </body>
+</html>
